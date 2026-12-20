@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7ed"><title>MY LITTLE ARCHIVE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><a class="brand" href="#home">✳ MY LITTLE ARCHIVE</a><span class="top-stamp">ORANGE PIXEL WEB</span></header>
+<main>
+<section id="home" class="view">
+ <div class="hero panel">
+  <div class="micro">✦ WELCOME TO MY SPACE ✦</div><h1>안녕하세요<span>!</span></h1>
+  <p id="introText">나만의 캐릭터와 기록을 모아두는 작은 공간입니다.</p>
+  <div class="pixel-rule"></div>
+  <nav class="menu-grid">
+   <a class="menu-card" href="#notice"><i>▤</i><b>NOTICE</b><small>공지 게시판</small></a>
+   <a class="menu-card" href="#characters"><i>▧</i><b>CHARACTER</b><small>제작 캐릭터</small></a>
+   <a class="menu-card" id="askLink" href="#" target="_blank" rel="noopener"><i>✉</i><b>ASK</b><small>질문 및 연락</small></a>
+   <a class="menu-card" href="#diary"><i>▣</i><b>DIARY</b><small>사담 / 기록</small></a>
+  </nav>
+  <div class="hero-end">✦ THANK YOU FOR VISITING! ✦</div>
+ </div>
+ <section class="pinned-wrap">
+  <div class="block-heading"><div><span class="micro">PINNED MESSAGE</span><h2>📌 고정 공지</h2></div><a href="#notice">전체 공지 보기 →</a></div>
+  <div id="pinnedNotice" class="pinned-card"><p class="empty">고정된 공지가 아직 없습니다.</p></div>
+ </section>
+ <div class="home-foot"><span>EST. 2026</span><span>MADE WITH ORANGE ✳</span></div>
+</section>
+
+<section id="notice" class="view">
+ <div class="page-head"><a href="#home">← HOME</a><span>01 / NOTICE</span></div>
+ <div class="panel page-panel"><div class="micro">BOARD 01</div><h2>공지 게시판</h2><p class="sub">새로운 소식과 안내를 확인해 주세요.</p><div id="noticeList" class="post-list"></div></div>
+</section>
+
+<section id="characters" class="view">
+ <div class="page-head"><a href="#home">← HOME</a><span>02 / CHARACTER</span></div>
+ <div class="panel page-panel">
+  <div class="micro">ARCHIVE 02</div><h2>제작 캐릭터</h2><p class="sub">태그와 제작 사이트로 원하는 캐릭터를 찾아보세요.</p>
+  <div class="filters">
+   <label class="searchbox"><span>⌕</span><input id="characterSearch" type="search" placeholder="캐릭터 제목 검색"></label>
+   <div class="filter-label">TAG FILTER <small>여러 태그 선택 가능</small></div><div id="tagFilters" class="chips"></div>
+   <div class="filter-label">CREATOR SITE</div><div id="siteFilters" class="chips"></div>
+   <div class="sort-row"><span id="resultCount">0 CHARACTERS</span><select id="sortSelect"><option value="newest">최신순</option><option value="oldest">오래된 순</option><option value="title">제목순</option></select></div>
+  </div>
+  <div id="characterGrid" class="character-grid"></div>
+  <p id="noCharacters" class="empty" hidden>조건에 맞는 캐릭터가 없습니다.</p>
+ </div>
+</section>
+
+<section id="characterDetail" class="view">
+ <div class="page-head"><a href="#characters">← CHARACTER LIST</a><span>CHARACTER FILE</span></div>
+ <div id="characterContent" class="panel page-panel"></div>
+</section>
+
+<section id="diary" class="view">
+ <div class="page-head"><a href="#home">← HOME</a><span>03 / DIARY</span></div>
+ <div class="panel page-panel"><div class="micro">PERSONAL LOG</div><h2>사담</h2><p class="sub">소소한 이야기와 작업 기록.</p><div id="diaryList" class="post-list"></div></div>
+</section>
+
+<section id="admin" class="view">
+ <div class="page-head"><a href="#home">← HOME</a><span>OWNER ONLY</span></div>
+ <div class="panel page-panel"><div class="micro">CONTROL ROOM</div><h2>관리자 페이지</h2>
+  <div id="loginBox" class="admin-box"><p class="sub">관리자 비밀번호를 입력해 주세요.</p><form id="loginForm" class="stack"><input id="password" type="password" placeholder="관리자 비밀번호" required><button class="btn">로그인</button></form><p id="loginError" class="error"></p></div>
+  <div id="adminPanel" hidden>
+   <div class="admin-top"><span class="owner-chip">● OWNER MODE</span><button id="logoutBtn" class="btn secondary">로그아웃</button></div>
+   <div class="admin-tabs">
+    <button data-tab="noticeForm">공지 작성</button><button data-tab="characterForm">캐릭터 등록</button><button data-tab="diaryForm">사담 작성</button><button data-tab="settingsForm">홈 설정</button><button data-tab="managePanel">게시물 관리</button>
+   </div>
+   <form id="noticeForm" class="editor-form stack"><h3>공지 작성</h3><input name="title" placeholder="공지 제목" required><textarea name="body" placeholder="공지 내용" required></textarea><label class="checkline"><input name="pinned" type="checkbox"> 메인 페이지에 고정하기</label><button class="btn">공지 등록</button></form>
+   <form id="characterForm" class="editor-form stack" hidden>
+    <h3>캐릭터 등록</h3><label>캐릭터 제목<input name="title" placeholder="캐릭터 / 작품 제목" required></label>
+    <label>이미지 URL<input name="image" type="url" placeholder="https://..." required></label>
+    <label>간단한 소개<textarea name="description" placeholder="캐릭터 소개"></textarea></label>
+    <div class="field-head"><b>태그</b><small>쉼표로 구분해 입력 · 예: 로판, 귀족, 집착</small></div><input name="tags" placeholder="로판, 귀족, 집착">
+    <div class="field-head"><b>제작 사이트 링크</b><small>원하는 만큼 추가 가능</small></div><div id="siteEditor" class="site-editor"></div><button type="button" id="addSite" class="btn secondary">＋ 사이트 추가</button>
+    <div class="field-head"><b>등장인물 카드</b><small>인물별 이미지 URL과 이름, 인물 태그를 각각 등록할 수 있어요.</small></div><div id="castEditor" class="cast-editor"></div><button type="button" id="addCast" class="btn secondary">＋ 등장인물 추가</button>
+    <label>작태코드 / 추가 정보<textarea name="code" placeholder="작태코드 및 관련 정보"></textarea></label>
+    <button class="btn">캐릭터 등록</button>
+   </form>
+   <form id="diaryForm" class="editor-form stack" hidden><h3>사담 작성</h3><input name="title" placeholder="제목" required><textarea name="body" placeholder="내용" required></textarea><button class="btn">사담 등록</button></form>
+   <form id="settingsForm" class="editor-form stack" hidden><h3>메인 페이지 설정</h3><label>한 줄 자기소개<input name="intro" placeholder="한 줄 소개"></label><label>ASK 링크<input name="askUrl" type="url" placeholder="https://..."></label><button class="btn">설정 저장</button></form>
+   <div id="managePanel" class="editor-form" hidden><h3>게시물 관리</h3><div id="manageList"></div></div>
+   <p id="adminMessage" class="success" role="status"></p>
+  </div>
+ </div>
+</section>
+</main>
+<footer>© 2026 MY LITTLE ARCHIVE <span>✳</span></footer>
+</div>
+<a id="adminShortcut" href="#admin" aria-label="관리자 페이지">✎</a>
+<script src="app.js"></script>
+</body></html>

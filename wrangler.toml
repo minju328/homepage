@@ -1,0 +1,13 @@
+name = "orange-pixel-archive"
+main = "src/index.js"
+compatibility_date = "2026-12-20"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "orange-pixel-archive"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
